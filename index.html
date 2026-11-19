@@ -17,9 +17,9 @@
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" referrerpolicy="no-referrer">
-<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="light"?"#fbfaf7":"#181b20"})()</script>
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="light"?"#F3F0FF":"#14121F"})()</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0}
@@ -557,6 +557,7 @@ html.embed .toolbar{right:230px}
   .actions{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+<link rel="stylesheet" href="css/pop.css?v=20261119a">
 </head>
 <body>
 <header class="top">
@@ -1564,7 +1565,7 @@ function setTheme(t,save){document.documentElement.dataset.theme=t;if(save){try{
   nbLayer.setStyle(()=>({color:cv("--nb-line"),weight:.6,fillColor:cv("--nb"),fillOpacity:1}));styleProvs();if(DATA.length)update();if(windOn)drawWind();HOOK("theme",t)}
 $("themeBtn").onclick=()=>setTheme(isLight()?"dark":"light",true);
 setTheme(document.documentElement.dataset.theme,false);
-try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",e=>{let t=null;try{t=localStorage.getItem("theme")}catch(_){}if(!t)setTheme(e.matches?"light":"dark",false)})}catch(e){}
+
 
 /* layers popover */
 function toggleLayers(open){const p=$("lpop");const o=open??p.hidden;if(o)buildBaseGrid();p.hidden=!o;$("layBtn").setAttribute("aria-expanded",o)}
