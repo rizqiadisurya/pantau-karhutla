@@ -17,9 +17,9 @@
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" referrerpolicy="no-referrer">
-<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="light"?"#F3F0FF":"#14121F"})()</script>
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==="light"?"#FFFFFF":"#111C19"})()</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0}
@@ -557,7 +557,7 @@ html.embed .toolbar{right:230px}
   .actions{grid-template-columns:minmax(0,1fr)}
 }
 </style>
-<link rel="stylesheet" href="css/pop.css?v=20261119a">
+<link rel="stylesheet" href="css/v3.css?v=20261223a">
 </head>
 <body>
 <header class="top">
@@ -653,12 +653,12 @@ html.embed .toolbar{right:230px}
 
   <aside class="side" id="side" aria-label="Informasi titik api">
     <div class="tabs" role="tablist" aria-label="Bagian panel">
-      <button type="button" role="tab" id="tab-ringkasan" aria-controls="p-ringkasan" aria-selected="true" data-tab="ringkasan">Ringkasan</button>
-      <button type="button" role="tab" id="tab-wilayah" aria-controls="p-wilayah" aria-selected="false" data-tab="wilayah">Wilayah</button>
-      <button type="button" role="tab" id="tab-perusahaan" aria-controls="p-perusahaan" aria-selected="false" data-tab="perusahaan">Perusahaan<span class="sr" id="cntComp"></span></button>
-      <button type="button" role="tab" id="tab-titik" aria-controls="p-titik" aria-selected="false" data-tab="titik">Titik api <span class="cnt" id="cntList"></span></button>
-      <button type="button" role="tab" id="tab-tren" aria-controls="p-tren" aria-selected="false" data-tab="tren">Tren</button>
-      <button type="button" role="tab" id="tab-info" aria-controls="p-info" aria-selected="false" data-tab="info">Info</button>
+      <button type="button" role="tab" id="tab-ringkasan" aria-controls="p-ringkasan" aria-selected="true" data-tab="ringkasan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 5.500h15M4.500 10h15M4.500 14.500h10M4.500 19h6"/></svg>Ringkasan</button>
+      <button type="button" role="tab" id="tab-wilayah" aria-controls="p-wilayah" aria-selected="false" data-tab="wilayah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.500 6v14L9 18l6 2 5.500-2V4L15 6 9 4zM9 4v14M15 6v14"/></svg>Wilayah</button>
+      <button type="button" role="tab" id="tab-perusahaan" aria-controls="p-perusahaan" aria-selected="false" data-tab="perusahaan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500V9l6-3.500V9l6-3.500V9l4-2v13.500zM8 20.500V16h4v4.500"/></svg>Perusahaan<span class="sr" id="cntComp"></span></button>
+      <button type="button" role="tab" id="tab-titik" aria-controls="p-titik" aria-selected="false" data-tab="titik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.8 3.600 5.500 5.600 5.500 11a5.500 5.500 0 0 1-11 0c0-2.600 1.300-4 2.600-5.300 0 1.700.6 2.700 1.600 3.200C10.200 9 10.700 5.800 12 3z"/></svg>Titik api <span class="cnt" id="cntList"></span></button>
+      <button type="button" role="tab" id="tab-tren" aria-controls="p-tren" aria-selected="false" data-tab="tren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l3.500-4.500 3 2.500L20 6.500"/></svg>Tren</button>
+      <button type="button" role="tab" id="tab-info" aria-controls="p-info" aria-selected="false" data-tab="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 11v5.500M12 7.500v.1"/></svg>Info</button>
     </div>
 
     <!-- detail view (replaces tab content while a hotspot is selected) -->
@@ -910,11 +910,11 @@ function fmtDate(ms,off){const p=localParts(ms,off);return HARI[p.day]+", "+p.da
 function fmtShortDate(ms,off){const p=localParts(ms,off);return p.date+" "+BULAN[p.mon].slice(0,3)}
 function relNow(ms){const m=Math.round((Date.now()-ms)/60000);if(m<1)return"baru saja";if(m<60)return m+" menit lalu";const h=Math.floor(m/60);if(h<24)return h+" jam lalu";const d=Math.floor(h/24);return d+" hari lalu"}
 function winLabel(w){return w<24?w+" jam terakhir":w===24?"24 jam terakhir":(w/24)+" hari terakhir"}
-const FRP_HEX={1:"#ffd166",2:"#ff9f1c",3:"#ff5a1f",4:"#e5173f"};
+const FRP_HEX=["","#F5B52E","#EE7F1B","#D93A12","#8C1029"];
 function frpLv(f){return f<5?1:f<20?2:f<60?3:4}
 const _cvCache={};function cv(n){const k=document.documentElement.dataset.theme+n;if(!(k in _cvCache))_cvCache[k]=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return _cvCache[k]}
 function isLight(){return document.documentElement.dataset.theme==="light"}
-function frpHex(f){return FRP_HEX[frpLv(f)]}
+function frpHex(f){return cv("--frp"+frpLv(f))||FRP_HEX[frpLv(f)]}
 function frpColor(f){return "var(--frp"+frpLv(f)+")"}
 const FRP_LBL={1:"Kecil",2:"Sedang",3:"Besar",4:"Sangat besar"};
 function frpPill(f){const l=frpLv(f);return '<span class="pill f'+l+'">'+FRP_LBL[l]+'</span>'}
@@ -1634,7 +1634,8 @@ setInterval(()=>{if(SOURCE.live)renderSource()},30*1000);
 </script>
 <script src="data/companies_en.js?v=20261104a"></script>
 <script src="js/i18n.js?v=20261104f"></script>
-<script src="js/extras.js?v=20261104g"></script>
+<script src="js/extras.js?v=20261223a"></script>
+<script src="js/shell.js?v=20261223a"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

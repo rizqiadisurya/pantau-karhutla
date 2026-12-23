@@ -374,7 +374,7 @@ const BLN3=BULAN.map(b=>b.slice(0,3));
 function trSeries(prov){ // {ym:n}
   if(prov)return TR.M[prov]||{};const o={};Object.values(TR.M).forEach(m=>{for(const k in m)o[k]=(o[k]||0)+m[k]});return o}
 function svgLine(series,opts){ // series: [{name,color,vals[12],dash}]
-  const W=600,H=220,L0=44,R0=10,T0=10,B0=26,mx=Math.max(1,...series.flatMap(s=>s.vals.filter(v=>v!=null)));
+  const W=360,H=210,L0=42,R0=10,T0=10,B0=26,mx=Math.max(1,...series.flatMap(s=>s.vals.filter(v=>v!=null)));
   const nice=v=>{const p=10**Math.floor(Math.log10(v));const m=v/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p};const top=nice(mx);
   const x=i=>L0+i*(W-L0-R0)/11,y=v=>T0+(H-T0-B0)*(1-v/top);
   let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(opts.label)+'">';

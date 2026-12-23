@@ -14,6 +14,7 @@ Peta titik panas kebakaran hutan dan lahan (karhutla) di Indonesia. Titik panas 
 | `api/hist.js` | Arsip FIRMS VIIRS S-NPP untuk statistik tren (dipakai saat membangun `data/trend.js`) |
 | `api/citra.js`, `api/tile.js` | Proxy foto satelit NASA GIBS |
 | `js/extras.js` | Kualitas udara, bahaya kebakaran, lahan gambut, peringatan lokasi, kartu bagikan, CSV, sematan, PWA, tab Tren |
+| `css/v3.css`, `js/shell.js` | Tampilan v3: warna, susunan layar, lembar bawah di HP, bilah kekuatan api |
 | `js/i18n.js` | Versi Bahasa Inggris (tombol EN/ID) |
 | `data/trend.js` | Rekap titik api per bulan/provinsi/konsesi sejak 2015 |
 | `data/companies.js`, `data/companies_en.js`, `data/media.js` | Profil grup perusahaan (ID/EN), logo & galeri |
