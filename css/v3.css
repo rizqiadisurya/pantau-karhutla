@@ -209,7 +209,7 @@ body{font-size:14px;line-height:1.5}
 .fact+.fact{padding-left:14px;border-left:1px solid var(--line)}
 .fact .k{font-size:12.5px}
 .fact .v{white-space:normal;line-height:1.25;font-size:17px;font-weight:700;letter-spacing:-.015em}
-.fact .s{font-size:12.5px;color:var(--faint)}
+.fact .s{white-space:normal;line-height:1.35;font-size:12.5px;color:var(--faint)}
 .conc-box{border:0;border-radius:16px;padding:16px;gap:4px;background:var(--conc-fill)}
 .conc-box b{font-size:16px;font-weight:700;letter-spacing:-.01em}
 .conc-box span{font-size:13px}.conc-box .srcl{font-size:12.5px}
@@ -278,7 +278,8 @@ body{font-size:14px;line-height:1.5}
   .lpop{position:fixed;left:12px;right:12px;width:auto;top:calc(118px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 118px - var(--nav) - var(--peek) - 14px)}
   html:has(#layBtn[aria-expanded=true]) .status{display:none}
   .leaflet-top .leaflet-control{margin-top:calc(70px + env(safe-area-inset-top,0px))}
-  .leaflet-top .leaflet-control+.leaflet-control{margin-top:8px}
+  .leaflet-top .leaflet-control-zoom+.leaflet-control{margin-top:calc(70px + env(safe-area-inset-top,0px))}
+  .leaflet-bar a{height:40px!important;line-height:40px!important}
   .leaflet-right .leaflet-control{margin-right:12px}
   .leaflet-control-zoom{display:none}
   .legend{display:none}
